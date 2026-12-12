@@ -1,0 +1,63 @@
+/*
+ * Project: Light Sheet Device Manager
+ * License: BSD 3-clause, see license.txt
+ * Author: Brandon Simpson (brandon@asiimaging.com)
+ * Copyright (c) 2022, Applied Scientific Instrumentation
+ */
+
+#pragma once
+
+#include "MMDevice.h"
+#include "DeviceBase.h"
+#include "LightSheetManager.h"
+#include "MicroscopeGeometry.h"
+#include <vector>
+#include <string>
+
+class LightSheetDeviceManager : public CGenericBase<LightSheetDeviceManager> {
+public:
+    LightSheetDeviceManager();
+    ~LightSheetDeviceManager();
+
+    // Device API
+    int Initialize();
+    int Shutdown();
+    bool Busy();
+    void GetName(char* name) const;
+
+private:
+    // Create properties for all properties in the device map.
+    void CreateDeviceProperties(const std::map<std::string, MM::DeviceType>& deviceMap);
+
+    // Create properties for the imaging camera based on the number of imaging paths,
+    // and the number of simultaneous cameras on each imaging path.
+    void CreateCameraProperties();
+
+    // Returns true if the string starts with the search term.
+    bool StartsWith(const std::string& str, const std::string& searchTerm) const;
+
+    // Returns the device names of all devices of MM::DeviceType loaded in the hardware configuration as strings.
+    std::vector<std::string> GetLoadedDevicesOfType(const MM::DeviceType deviceType);
+
+    // Create multiple properties with the light path prefix.
+    void CreatePrefixProperties(const std::string& propertyName, const std::string& prefix, 
+        const int numProperties, MM::DeviceType deviceType);
+
+    // Pre-init Properties
+    void CreateNumIlluminationPathsProperty();
+    void CreateNumImagingPathsProperty();
+    void CreateLightSheetTypeProperty();
+    void CreateMicroscopeGeometryProperty();
+    void CreateNumSimultaneousCamerasProperty();
+
+    std::map<MM::DeviceType, std::vector<std::string>> devices_{};
+    MicroscopeGeometry geometry_{};
+    bool initialized_ = false;
+
+    // pre-init properties
+    std::string geometryType_ = "SCAPE";   // type of microscope geometry
+    std::string lightSheetType_ = "Static"; // scanned or static sheet
+    long numImagingPaths_ = 1;
+    long numIlluminationPaths_ = 1;
+    long numSimultaneousCameras_ = 1;
+};

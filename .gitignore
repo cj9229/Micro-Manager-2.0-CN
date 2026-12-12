@@ -1,0 +1,26 @@
+# 只发布源码与打包脚本，排除构建产物、运行时和验证目录
+/3rdpartypublic/
+/dist/
+/mm_patch/
+/mmCoreAndDevices-main/
+/stage/
+/verify-install/
+/*.zip
+/micro-manager-main/build/
+
+# tools 下只保留脚本
+/tools/*
+!/tools/*.ps1
+!/tools/*.iss
+/tools/inno-lang/*
+!/tools/inno-lang/ChineseSimplified.isl
+
+# 日志与生成物
+*.log
+*.log.err
+/tools/*.png
+/tools/dict_gap*.txt
+/tools/plugin_patch_files.txt
+/tools/plugin_full_files.txt
+Thumbs.db
+Desktop.ini
