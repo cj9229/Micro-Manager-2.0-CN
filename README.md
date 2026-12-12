@@ -2,6 +2,20 @@
 
 基于上游 Micro-Manager 2.0.3，对 `mmstudio` 与 50 个插件的界面文本做了简体中文处理。本仓库包含中文化源码与 Windows 安装包构建脚本。
 
+## 与上游项目的关系
+
+本项目是社区独立维护的汉化版本，**与 UCSF 及 Micro-Manager 官方团队无隶属关系**。
+
+- 上游仓库：[micro-manager/micro-manager](https://github.com/micro-manager/micro-manager)
+- 上游社区与文档：[micro-manager.org](https://micro-manager.org)
+- `mmCoreAndDevices` 仍以 git submodule 形式指向上游仓库，本仓库未修改其 C++ 代码。
+- 许可证：界面 Java 代码为 BSD，MMCore 及部分设备驱动为 LGPL，完整版权说明见
+  `micro-manager-main/doc/copyright.txt`。
+
+本仓库不是 GitHub fork（源码来自上游发布包），所以不会显示 “forked from”，也无法直接向上游发起 PR。
+如需合并上游改动，请按下方构建流程重新应用汉化补丁；若希望把汉化贡献回上游，建议先与上游社区讨论
+`I18n.java` 词典的维护方式。
+
 ## 目录
 
 - `micro-manager-main/`：源码。翻译改动集中在
